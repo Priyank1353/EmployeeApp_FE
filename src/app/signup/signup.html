@@ -1,0 +1,60 @@
+<div class="form-heading">
+  <p class="eyebrow">Get started</p>
+  <h2>Create your account</h2>
+  <p class="form-description">A few details and you’ll be ready to join your team.</p>
+</div>
+
+<form #signupForm="ngForm" class="auth-form" (ngSubmit)="onSubmit(signupForm)">
+  <label class="form-field">
+    <span>Full name</span>
+    <input
+      autocomplete="name"
+      [(ngModel)]="fullName"
+      name="name"
+      placeholder="Your name"
+      required
+      type="text"
+    />
+  </label>
+
+  <label class="form-field">
+    <span>Email address</span>
+    <input
+      autocomplete="email"
+      [(ngModel)]="email"
+      name="email"
+      placeholder="you@company.com"
+      required
+      type="email"
+    />
+  </label>
+
+  <label class="form-field">
+    <span>Password</span>
+    <input
+      autocomplete="new-password"
+      [(ngModel)]="password"
+      minlength="12"
+      name="password"
+      placeholder="At least 12 characters"
+      required
+      type="password"
+    />
+  </label>
+
+  <p class="form-description">
+    Use at least 12 characters, including uppercase, lowercase, a number, and a symbol.
+  </p>
+
+  <button class="primary-button" [disabled]="isSubmitting" type="submit">
+    {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+  </button>
+  @if (errorMessage) {
+    <p class="form-status error-status" role="alert">{{ errorMessage }}</p>
+  }
+</form>
+
+<p class="form-switch">
+  Already have an account?
+  <a class="text-button" routerLink="/login"> Log in </a>
+</p>

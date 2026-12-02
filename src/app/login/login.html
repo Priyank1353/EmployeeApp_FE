@@ -1,0 +1,43 @@
+<div class="form-heading">
+  <p class="eyebrow">Welcome back</p>
+  <h2>Log in to your account</h2>
+  <p class="form-description">Enter your details to continue to your workspace.</p>
+</div>
+
+<form #loginForm="ngForm" class="auth-form" (ngSubmit)="onSubmit(loginForm)">
+  <label class="form-field">
+    <span>Email address</span>
+    <input
+      autocomplete="email"
+      [(ngModel)]="email"
+      name="email"
+      placeholder="you@company.com"
+      required
+      type="email"
+    />
+  </label>
+
+  <label class="form-field">
+    <span>Password</span>
+    <input
+      autocomplete="current-password"
+      [(ngModel)]="password"
+      name="password"
+      placeholder="Enter your password"
+      required
+      type="password"
+    />
+  </label>
+
+  <button class="primary-button" [disabled]="isSubmitting" type="submit">
+    {{ isSubmitting ? 'Signing in...' : 'Log in' }}
+  </button>
+  @if (errorMessage) {
+    <p class="form-status error-status" role="alert">{{ errorMessage }}</p>
+  }
+</form>
+
+<p class="form-switch">
+  New to Employee Portal?
+  <a class="text-button" routerLink="/signup"> Create an account </a>
+</p>

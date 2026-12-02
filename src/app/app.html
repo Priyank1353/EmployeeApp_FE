@@ -1,0 +1,65 @@
+<main class="auth-page">
+  <div class="auth-layout" [class.employee-mode]="isEmployeePage">
+    <section class="welcome-panel" aria-labelledby="welcome-title">
+      <a class="brand" routerLink="/login" aria-label="Employee Portal home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Employee Portal</span>
+      </a>
+
+      <div class="welcome-copy">
+        <p class="eyebrow">A better way to work</p>
+        <h1 id="welcome-title">Your workday,<br />in good company.</h1>
+        <p class="welcome-description">
+          A calm, clear space to manage your work and stay connected with your team.
+        </p>
+      </div>
+
+      <div class="welcome-note">
+        <span class="note-indicator" aria-hidden="true"></span>
+        <p>Everything you need, all in one place.</p>
+      </div>
+    </section>
+
+    <section class="auth-card" aria-label="Employee Portal">
+      <nav class="auth-tabs" aria-label="Portal navigation">
+        @if (authService.isAuthenticated()) {
+          <a
+            class="auth-tab"
+            routerLink="/employees"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >
+            Employees
+          </a>
+          <button class="auth-tab" type="button" (click)="signOut()">Sign out</button>
+        } @else {
+          <a
+            class="auth-tab"
+            routerLink="/login"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >
+            Log in
+          </a>
+          <a
+            class="auth-tab"
+            routerLink="/signup"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >
+            Sign up
+          </a>
+        }
+      </nav>
+
+      <div class="auth-content">
+        <router-outlet (activate)="onRouteActivated($event)" (deactivate)="onRouteDeactivated()" />
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    <span>© 2026 Employee Portal</span>
+    <span>Made for people at work</span>
+  </footer>
+</main>

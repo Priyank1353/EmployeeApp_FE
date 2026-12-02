@@ -1,0 +1,141 @@
+<div class="employee-view">
+  <header class="employee-heading">
+    <p class="eyebrow">Employee records</p>
+    <h2>Employee directory</h2>
+    <p class="form-description">
+      Add an employee and view the records stored by the API.
+    </p>
+  </header>
+
+  <form
+    #employeeForm="ngForm"
+    class="employee-form"
+    (ngSubmit)="createEmployee(employeeForm)"
+  >
+    <div class="employee-form-grid">
+      <label class="form-field">
+        <span>First name</span>
+        <input
+          [(ngModel)]="employeeDraft.firstName"
+          autocomplete="given-name"
+          maxlength="100"
+          name="firstName"
+          required
+        />
+      </label>
+
+      <label class="form-field">
+        <span>Last name</span>
+        <input
+          [(ngModel)]="employeeDraft.lastName"
+          autocomplete="family-name"
+          maxlength="100"
+          name="lastName"
+          required
+        />
+      </label>
+
+      <label class="form-field employee-form-wide">
+        <span>Email address</span>
+        <input
+          [(ngModel)]="employeeDraft.email"
+          autocomplete="email"
+          maxlength="255"
+          name="email"
+          required
+          type="email"
+        />
+      </label>
+
+      <label class="form-field">
+        <span>Department</span>
+        <input
+          [(ngModel)]="employeeDraft.department"
+          maxlength="100"
+          name="department"
+          required
+        />
+      </label>
+
+      <label class="form-field">
+        <span>Job title</span>
+        <input
+          [(ngModel)]="employeeDraft.jobTitle"
+          maxlength="150"
+          name="jobTitle"
+          required
+        />
+      </label>
+
+      <label class="form-field">
+        <span>Hire date</span>
+        <input
+          [(ngModel)]="employeeDraft.hireDate"
+          name="hireDate"
+          required
+          type="date"
+        />
+      </label>
+
+      <label class="form-field">
+        <span>Salary</span>
+        <input
+          [(ngModel)]="employeeDraft.salary"
+          max="10000000"
+          min="0"
+          name="salary"
+          required
+          step="0.01"
+          type="number"
+        />
+      </label>
+    </div>
+
+    <button class="primary-button" [disabled]="isSaving" type="submit">
+      {{ isSaving ? 'Saving...' : 'Add employee' }}
+    </button>
+
+    @if (statusMessage) {
+      <p class="form-status success-status" role="status">{{ statusMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="form-status error-status" role="alert">{{ errorMessage }}</p>
+    }
+  </form>
+
+  <section class="employee-list" aria-labelledby="employee-list-title">
+    <div class="employee-list-heading">
+      <h3 id="employee-list-title">Employees</h3>
+      <button
+        class="text-button"
+        [disabled]="isLoading"
+        type="button"
+        (click)="loadEmployees()"
+      >
+        {{ isLoading ? 'Loading...' : 'Refresh' }}
+      </button>
+    </div>
+
+    @if (isLoading && employees.length === 0) {
+      <p class="employee-empty-state" role="status">Loading employees...</p>
+    } @else if (employees.length === 0) {
+      <p class="employee-empty-state">No employees found. Add the first one above.</p>
+    } @else {
+      <ul class="employee-list-items">
+        @for (employee of employees; track employee.id) {
+          <li class="employee-record">
+            <div class="employee-record-heading">
+              <h4>{{ employee.firstName }} {{ employee.lastName }}</h4>
+              <span>{{ employee.salary | currency }}</span>
+            </div>
+            <p class="employee-record-email">{{ employee.email }}</p>
+            <p class="employee-record-details">
+              {{ employee.jobTitle }} · {{ employee.department }} ·
+              Hired {{ employee.hireDate | date: 'mediumDate' }}
+            </p>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
