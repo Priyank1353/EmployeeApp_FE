@@ -5,6 +5,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Employee, EmployeeCreate } from './employee.model';
 import { EmployeeService } from './employee.service';
+import { signal } from '@angular/core';
 
 interface EmployeeDraft extends Omit<EmployeeCreate, 'salary'> {
   salary: number | null;
@@ -19,7 +20,7 @@ interface EmployeeDraft extends Omit<EmployeeCreate, 'salary'> {
 export class Employees implements OnInit {
   private readonly employeeService = inject(EmployeeService);
 
-  protected employees: Employee[] = [];
+  protected employees = signal<Employee[]>([]);
   protected employeeDraft = this.createEmptyDraft();
   protected isLoading = false;
   protected isSaving = false;
@@ -31,19 +32,27 @@ export class Employees implements OnInit {
   }
 
   protected loadEmployees(): void {
-    this.isLoading = true;
-    this.errorMessage = '';
+  this.isLoading = true;
+  this.errorMessage = '';
 
-    this.employeeService
-      .getEmployees()
-      .pipe(finalize(() => (this.isLoading = false)))
-      .subscribe({
-        next: (employees) => (this.employees = employees),
-        error: (error: HttpErrorResponse) => {
-          this.errorMessage = this.getErrorMessage(error);
-        },
-      });
-  }
+  this.employeeService
+    .getEmployees()
+    .pipe(finalize(() => (this.isLoading = false)))
+    .subscribe({
+      next: (employees) => {
+  console.log('API employees:', employees);
+  console.log('Before assignment:', this.employees.length);
+
+  this.employees.set(employees);
+
+  console.log('After assignment:', this.employees.length);
+},
+      error: (error: HttpErrorResponse) => {  
+        console.error('API Error:', error);
+        this.errorMessage = this.getErrorMessage(error);
+      },
+    });
+}
 
   protected createEmployee(form: NgForm): void {
     const salary = this.employeeDraft.salary;
@@ -65,7 +74,7 @@ export class Employees implements OnInit {
       .pipe(finalize(() => (this.isSaving = false)))
       .subscribe({
         next: (createdEmployee) => {
-          this.employees = [createdEmployee, ...this.employees];
+          this.employees.update((employees) => [createdEmployee, ...employees]);
           this.employeeDraft = this.createEmptyDraft();
           form.resetForm(this.employeeDraft);
           this.statusMessage = 'Employee created successfully.';

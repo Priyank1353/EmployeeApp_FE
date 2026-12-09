@@ -115,14 +115,14 @@
         {{ isLoading ? 'Loading...' : 'Refresh' }}
       </button>
     </div>
-
-    @if (isLoading && employees.length === 0) {
+    <p>Employee count: {{ employees().length }}</p>
+    @if (isLoading && employees().length === 0) {
       <p class="employee-empty-state" role="status">Loading employees...</p>
-    } @else if (employees.length === 0) {
+    } @else if (employees().length === 0) {
       <p class="employee-empty-state">No employees found. Add the first one above.</p>
     } @else {
       <ul class="employee-list-items">
-        @for (employee of employees; track employee.id) {
+        @for (employee of employees(); track employee.id) {
           <li class="employee-record">
             <div class="employee-record-heading">
               <h4>{{ employee.firstName }} {{ employee.lastName }}</h4>
